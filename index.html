@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Armazém São Luis</title>
+</head>
+
+<body>
+
+    <h1>ARMAZÉM SÃO LUIS</h1>
+
+    <hr class="linha-divisoria">
+
+    <div class="fundo1">
+    <p id="texto1">
+        Seja bem-vindo ao Armazém São Luis.<br>
+        Oferecemos produtos altamente selecionados.<br>
+        Descubra nossa variedade em queijos nobres.<br>
+        Grãos fresquinhos e opções variadas a granel.<br>
+        Tábuas de frios perfeitas para suas celebrações.<br>
+        Atendimento de segunda a sábado, das 8h às 19h.<br>
+        Aos domingos e feriados, das 8h às 13h.
+    </p>
+</div>
+
+<div class="back">
+    <p id="texto2">
+        Estamos localizados na cidade de Socorro-SP.<br>
+        📍 Av. Bernardino de Campos, 37.<br>
+        📞 Tel/Whatsapp (19) 99889-3737.<br>
+        📷 Instagram: @oarmazemsaoluis
+    </p>
+</div>
+
+    <hr class="linha-divisoria">
+    <h1>CATEGORIAS</h1>
+    <hr class="linha-divisoria">
+
+<div class="categorias">
+
+    <a href="vinhos.html" class="categoria">
+        <div class="foto"></div>
+        <h2>🍷 Vinhos</h2>
+    </a>
+
+    <a href="queijos.html" class="categoria">
+        <div class="foto"></div>
+        <h2>🧀 Queijos</h2>
+    </a>
+
+    <a href="doces.html" class="categoria">
+        <div class="foto"></div>
+        <h2>🍬 Doces</h2>
+    </a>
+
+    <a href="graos.html" class="categoria">
+        <div class="foto"></div>
+        <h2>🌾Grãos</h2>
+    </a>
+
+</div>
+
+
+<script>
+
+function digitar(id, velocidade, callback){
+
+    const elemento = document.getElementById(id);
+    const texto = elemento.innerHTML;
+
+    elemento.innerHTML = "";
+
+    let i = 0;
+
+    function escrever(){
+
+        if(i < texto.length){
+
+            if(texto.substring(i, i + 4) === "<br>"){
+                elemento.innerHTML += "<br>";
+                i += 4;
+            }else{
+                elemento.innerHTML += texto.charAt(i);
+                i++;
+            }
+
+            setTimeout(escrever, velocidade );
+
+        }else{
+
+            if(callback){
+                callback();
+            }
+
+        }
+
+    }
+
+    escrever();
+
+}
+
+window.onload = function(){
+
+    digitar("texto1",10,function(){
+
+        document.querySelector(".back").classList.add("mostrar");
+
+        setTimeout(function(){
+
+            digitar("texto2",10);
+
+        },400);
+
+    });
+
+};
+
+</script>
+
+</body>
+</html>
